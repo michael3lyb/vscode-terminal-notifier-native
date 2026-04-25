@@ -1,0 +1,73 @@
+{
+    "name": "terminal-notifier-native",
+    "displayName": "Terminal Notifier Native",
+    "description": "Native macOS notifications for terminal OSC sequences — persistent Notification Center history, correct per-window click routing, no process-management hacks.",
+    "version": "0.1.0",
+    "publisher": "yibai",
+    "license": "MIT",
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "categories": ["Other"],
+    "keywords": ["terminal", "notification", "osc", "macos", "claude"],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/michael3lyb/vscode-terminal-notifier-native.git"
+    },
+    "main": "./out/extension.js",
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "contributes": {
+        "configuration": {
+            "title": "Terminal Notifier Native",
+            "properties": {
+                "terminalNotifier.preferOsNotifications": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Fire macOS system notifications on OSC events. Set false to disable."
+                },
+                "terminalNotifier.showVsCodeNotification": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Also show a VS Code internal toast (with 'Focus Terminal' button)."
+                },
+                "terminalNotifier.ignoreProgressOsc9_4": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Ignore OSC 9;4 progress messages (not user-facing notifications)."
+                },
+                "terminalNotifier.notificationSound": {
+                    "type": ["string", "null"],
+                    "default": "default",
+                    "description": "Notification sound name, 'default' for the system default, or null for silent."
+                },
+                "terminalNotifier.skipWhenActiveTerminal": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Skip notifications when the emitting terminal is already the active one in a focused VS Code window."
+                }
+            }
+        },
+        "commands": [
+            { "command": "terminalNotifierNative.enable", "title": "Terminal Notifier Native: Enable" },
+            { "command": "terminalNotifierNative.disable", "title": "Terminal Notifier Native: Disable" },
+            { "command": "terminalNotifierNative.showHelperLog", "title": "Terminal Notifier Native: Show Helper Log" },
+            { "command": "terminalNotifierNative.reset", "title": "Terminal Notifier Native: Reset Helper" },
+            { "command": "terminalNotifierNative.selfTest", "title": "Terminal Notifier Native: Send Self-Test Notification" }
+        ]
+    },
+    "scripts": {
+        "build:helper": "bash scripts/build-helper.sh",
+        "build:ts": "tsc -p ./",
+        "build": "npm run build:helper && npm run build:ts",
+        "watch": "tsc -watch -p ./",
+        "package": "npm run build && vsce package",
+        "vscode:prepublish": "npm run build"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "@types/vscode": "^1.90.0",
+        "typescript": "^5.4.0"
+    }
+}

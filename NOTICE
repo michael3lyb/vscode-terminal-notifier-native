@@ -1,0 +1,13 @@
+Terminal Notifier Native — attribution and prior art
+
+This extension derives conceptual design and OSC parsing semantics from:
+
+  vscode-terminal-osc-notifier
+  https://github.com/wbopan/vscode-terminal-osc-notifier
+  MIT Licensed, (c) Wenbo Pan
+
+The OSC 9 / OSC 777 / tmux DCS passthrough recognition rules implemented here are
+drop-in compatible with that extension so users migrating from it keep the same
+OSC-level behaviour.
+
+The Apple UserNotifications framework is used under the standard macOS SDK terms.

@@ -1,0 +1,16 @@
+.vscode/**
+.vscode-test/**
+.claude/**
+src/**
+helper/**
+scripts/**
+out/**/*.test.js
+out/**/*.test.js.map
+**/*.map
+**/tsconfig.json
+**/.gitignore
+**/.eslintrc*
+design.md
+terminal-notifier-native-*.vsix
+node_modules/**
+!bin/TerminalNotifierHelper.app/**
